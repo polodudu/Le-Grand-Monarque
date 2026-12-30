@@ -85,4 +85,4 @@ ACT.ed=a=>{const[f,...x]=a.split(',');F[f]?.(...x)};verifie();
 const a0=ACT.aller;ACT.aller=e=>{if(e=='edition')c=k=null;a0(e)};
 return{SCH,F}})();
 
-Salle.reveil()||aller('menu');
+window.SON_PRET=1;Salle.reveil()||aller('menu');

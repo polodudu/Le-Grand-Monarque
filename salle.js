@@ -1,7 +1,7 @@
 // Partie a plusieurs : un appareil heberge (il garde la partie et lance les des), les autres affichent et envoient leurs choix.
 // Roles : hote, joueur (son telephone), ecran (tablette qui montre la carte).
 const Salle=(()=>{
-const DIST=['route','donjon','sortir','porte','choix','suite','visiter','repos','cible','jouer','finir','manger','achat','arme','equiper','apprendre','oublier','lu','tenter'];
+const DIST=['route','donjon','sortir','porte','choix','suite','visiter','repos','cible','jouer','finir','manger','achat','arme','equiper','apprendre','oublier','lu','tenter','vrai'];
 const LETTRES='BCDFGHJKLMNPQRSTVWXZ',possible=!window.claude&&!!window.crypto?.subtle&&typeof Reseau!='undefined';
 const moi=lire('moi',null)||'j'+Math.random().toString(36).slice(2,10);ecrire('moi',moi);
 let role=null,code='',R=null,v=0,ss='',jo={},heros=[],force=null,etat='',vue=0,dernierHote=0,gardeS=null,photos={},demande={},morceaux={},attente=[],timer=0,pings=0,edH='',edDem=0,publicX=null,etaitTv=false,verrou=null;
@@ -19,7 +19,7 @@ async function envoiePhoto(h){const p=await petite(h);if(p)envoie({t:'ph',k:empr
 /* ---- hote ---- */
 const presents=()=>Object.entries(jo).filter(([,j])=>Date.now()-j.vu<26000).map(([id])=>id);
 function publie(){if(role!='hote')return;clearTimeout(timer);timer=0;const e=S?(['recit'].includes(ecran)?'recit':ecranJeu()):publicX?'fin':'salon';
- envoie({t:'e',ss,v:++v,e,S:S?{...S,journal:[],party:S.party.map(sansPhoto)}:null,x:publicX?{j:publicX.j,p:publicX.p.map(sansPhoto)}:null,o:occupe,j:Object.fromEntries(Object.entries(jo).map(([k,j])=>[k,{nom:j.nom,role:j.role,la:Date.now()-j.vu<26000}])),h:S?null:heros.map(sansPhoto),ed:edH,vit:REG.vit||'normal'})}
+ envoie({t:'e',ss,v:++v,e,S:S?{...S,journal:[],party:S.party.map(sansPhoto)}:null,x:publicX?{j:publicX.j,p:publicX.p.map(sansPhoto)}:null,o:occupe,j:Object.fromEntries(Object.entries(jo).map(([k,j])=>[k,{nom:j.nom,role:j.role,la:Date.now()-j.vu<26000}])),h:S?null:heros.map(sansPhoto),vd:vd?{...vd,r:0}:0,ed:edH,vit:REG.vit||'normal'})}
 function diffuse(x){if(role!='hote')return;if(x?.p)publicX=x;else if(S)publicX=null;if(!S?.f&&attente.length&&S){attente.splice(0).forEach(ajoute)}if(!timer)timer=setTimeout(publie,50)}
 function ajoute(h){if(S.party.some(p=>p.id==h.id)||S.party.length>=RG.max)return;h.pv=pvmax(h);h.en=enmax(h);h.garde=0;S.party.push(h);annonce(`${h.nom} rejoint l’équipe`)}
 function recuHote(m){const j=jo[m.de];
@@ -32,7 +32,7 @@ function recuHote(m){const j=jo[m.de];
  if(m.t=='ph'){if(IMG_OK.test(m.d)&&m.d.length<140000){photos[String(m.k)]=m.d;poseP();if(ecran!='creer')ecran=='salon'?aller('salon'):JEU.includes(ecran)&&!occupe?aller(ecran):diffuse()}return}
  if(m.t=='part'){delete jo[m.de];heros=heros.filter(h=>h.jo!=m.de);annonce(j.nom+' est parti');return ecran=='salon'?aller('salon'):diffuse()}
  if(m.t=='a'&&DIST.includes(m.a)&&S){if(PRIVE.includes(ecran))return envoie({t:'mot',a:m.de,d:'L’hôte est dans un menu. Un instant…'});if(ecran=='recit')return;
-  const x=typeof m.x=='string'?m.x.slice(0,240):undefined;if(['jouer','cible'].includes(m.a)||m.a=='tenter'&&S.f){const h=S.f&&S.party[S.f.t];if(!h||!(h.jo==m.de||!h.jo||!la(h.jo)))return}
+  const x=typeof m.x=='string'?m.x.slice(0,240):undefined;if(m.a=='vrai'){const h=vd&&S.party.find(x=>x.id==vd.h);if(!h||!(h.jo==m.de||!h.jo||!la(h.jo)))return;return ACT.vrai(x)}if(['jouer','cible'].includes(m.a)||m.a=='tenter'&&S.f){const h=S.f&&S.party[S.f.t];if(!h||!(h.jo==m.de||!h.jo||!la(h.jo)))return}
   muet=true;try{ACT[m.a](x||undefined)}finally{muet=false}diffuse()}}
 // photos recues : posees sur les heros correspondants
 function poseP(){for(const h of[...heros,...(S?.party||[])])if(!h.photo&&h.ph&&photos[h.ph])h.photo=photos[h.ph]}
@@ -47,7 +47,7 @@ function recuInvite(m){
  if(m.t=='ev'){if(vue!=1)return;if(m.k=='de')deVu(String(m.h),STAT[m.s]?m.s:'for',+m.dd||10,+m.n||1,+m.m||0);else if(m.k=='sec')setTimeout(()=>secoueVu(m.s=='i'?'i':'h',+m.n||0),170);else if(m.k=='va'&&LIEU[m.a]&&LIEU[m.b]&&Carte.ready&&!$('#monde').hidden){const f=$('#feuille');if(f)f.innerHTML=`<h3>En route</h3><p>Vers ${LIEU[m.b].nom}.</p>`;Carte.aller(m.a,m.b)}return}
  if(m.t!='e')return;dernierHote=Date.now();if(m.ss==ss&&m.v<=v)return;ss=m.ss;v=m.v;jo=propre(m.j||{});if(m.vit)REG.vit=m.vit;
  if(m.ed!=edH&&!edDem){edDem=1;setTimeout(()=>edDem=0,8000);envoie({t:'ed?'});if(!m.ed){edH='';appliquerEdit({})}}
- const N=m.S?propre(m.S):null;if(N){N.party=(N.party||[]).filter(heroOK);if(!N.party.length||!LIEU[N.node])return}S=N;occupe=!!m.o;heros=(propre(m.h)||[]).filter(heroOK);publicX=m.x?propre(m.x):null;poseI();
+ const N=m.S?propre(m.S):null;if(N){N.party=(N.party||[]).filter(heroOK);if(!N.party.length||!LIEU[N.node])return}S=N;occupe=!!m.o;heros=(propre(m.h)||[]).filter(heroOK);publicX=m.x?propre(m.x):null;poseI();vd=m.vd?propre(m.vd):null;setTimeout(montreDe);
  if(publicX&&m.e=='fin'){for(const h of publicX.p||[]){const x=H.find(y=>y.id==h.id);if(x){const n=nettoie(h);Object.assign(x,{lvl:n.lvl,xp:n.xp,arm:n.arm,armr:n.armr,eq:n.eq,arms:n.arms,comp:n.comp})}}}
  const f=fenR;if($('#fen').classList.contains('on')&&f){try{f()}catch(e){fermer()}}
  if(['persos','creer','equipe','galerie','reglages','menu'].includes(ecran)&&vue==1&&!(ecran=='menu'&&!S))return;vue=1;const e=['recit','fin','salon',...JEU].includes(m.e)?m.e:'salon';if(e=='recit'&&etat=='recitvu')return aller(ecranJeu());if(e!='recit')etat='';if(e==ecran&&e=='recit')return;aller(e,publicX)}
@@ -60,7 +60,7 @@ function connecte(r,c){quitte(true);role=r;code=c;ss=r=='hote'?Math.random().toS
  ecrire('salle',{role:r,code:c,t:Date.now()});R=new Reseau(c,recu,(ok,n)=>{etat=etat=='recitvu'?etat:ok?'':'co';if(n&&ok){role=='hote'?publie():salut()}if(ecran=='salon')aller('salon')});
  clearInterval(pings);pings=setInterval(()=>{if(role=='hote'){envoie({t:'p',ss,v});if(Object.keys(jo).length&&etaitTv!=tv()){etaitTv=tv();if(!occupe&&S&&JEU.includes(ecran))aller(ecran);else diffuse()}}else{envoie({t:'la'});const abs=Date.now()-dernierHote>22000;$('#perdu').hidden=!abs;if(abs)salut()}},6000);
  if(r=='ecran')veiller();return true}
-function quitte(muet_){if(!R)return;if(role!='hote')envoie({t:'part'});const r=R;setTimeout(()=>r.ferme(),600);R=null;clearInterval(pings);if(role!='hote'){S=gardeS;gardeS=null;appliquerEdit(lire('edit',null));occupe=false}else if(S)S.party.forEach(h=>delete h.jo);role=null;code='';edH='';voirCarte=false;document.body.classList.remove('tv');$('#perdu').hidden=true;$('#de').className='';ecrire('salle',null);ecrire('editinvite',null);verrou?.release?.().catch(()=>{});verrou=null;if(!muet_)aller('salon')}
+function quitte(muet_){if(!R)return;if(role!='hote')envoie({t:'part'});const r=R;setTimeout(()=>r.ferme(),600);R=null;clearInterval(pings);if(role!='hote'){S=gardeS;gardeS=null;vd=null;montreDe();appliquerEdit(lire('edit',null));occupe=false}else if(S)S.party.forEach(h=>delete h.jo);role=null;code='';edH='';voirCarte=false;document.body.classList.remove('tv');$('#perdu').hidden=true;$('#de').className='';ecrire('salle',null);ecrire('editinvite',null);verrou?.release?.().catch(()=>{});verrou=null;if(!muet_)aller('salon')}
 async function veiller(){try{verrou=await navigator.wakeLock?.request('screen')}catch(e){}}
 const tv=()=>role=='ecran'?false:role=='hote'?Object.values(jo).some(j=>j.role=='ecran'&&Date.now()-j.vu<26000):Object.values(jo).some(j=>j.role=='ecran'&&j.la);
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!R)return;R.reveille();if(role=='ecran')veiller();if(role!='hote')setTimeout(()=>envoie({t:'e?'}),900)});

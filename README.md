@@ -13,3 +13,4 @@ Menu « Édition » dans le jeu, ou directement `data.js` pour changer le jeu de
 ## Crédits
 - three.js (MIT), qrcode-generator (MIT), TensorFlow.js (Apache 2.0).
 - Dessin des photos : poids AnimeGANv2, **usage non commercial uniquement**.
+- Voix off : synthèse Supertonic 3 (Supertone Inc.), retravaillée. Musique originale, jouée avec la banque de sons FluidR3 (Frank Wen, MIT).

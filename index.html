@@ -113,6 +113,9 @@ label.l{display:block;font-weight:700;margin-bottom:5px}
 .grp{border-top:2px solid var(--parch2);padding-top:6px}.grp summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;gap:8px}.grp summary::before{content:'▸';color:var(--ver)}.grp[open]>summary::before{content:'▾'}.grp .grp{margin-left:10px}.grp>.col{padding-bottom:8px}
 .perso{border-radius:10px}
 #menu .bas .b small{display:block}
+/* son, des pour de vrai */
+.bson{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:3;color:var(--parch)}#recit .txt p{transition:opacity .6s,color .6s}#recit .txt:has(.lu) p:not(.lu){opacity:.38}
+#saisie{position:fixed;inset:0;z-index:29;display:none;place-items:center;background:#12070ae0;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);overflow:auto}#saisie.on{display:grid}.pave{width:min(100%,520px);background:var(--parch);color:var(--encre);border:4px solid var(--or);border-radius:8px;padding:18px;text-align:center;display:grid;gap:10px}.pave.att{background:#2b0c12;color:var(--parch)}.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0}.nums.six{grid-template-columns:repeat(4,1fr)}.nums button{min-height:58px;border-radius:8px;background:var(--parch2);color:var(--encre);font:700 27px/1 Alegreya,serif;box-shadow:inset 0 0 0 2px #8a5a2f}.nums button:active{background:var(--or)}.nums .top{background:#28401f;color:#fff}.nums .bas_{background:var(--ver);color:#fff6dd}
 /* tablettes */
 @media(min-width:620px){.code{grid-template-columns:minmax(0,1fr) 210px;align-items:center}.defile>*{max-width:760px;margin-inline:auto;width:100%}#manette .defile>*{max-width:none}}
 @media(min-width:820px){#app{max-width:none}body{font-size:19px}.defile>*{max-width:980px}#fen>div{max-width:680px}#menu .bas{max-width:520px}#menu .aff{aspect-ratio:auto;width:100%}#menu .aff::after{display:none}
@@ -131,7 +134,7 @@ label.l{display:block;font-weight:700;margin-bottom:5px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app"><div id="monde" hidden></div><main id="vue"><section class="ecran" id="menu"><div class="haut"><h1>Le Grand Monarque</h1><p>France, an 2028. Plus de réseau, que des ennuis.</p></div></section></main></div>
-<div id="annonce" role="status"></div><div id="perdu" hidden>L’appareil qui garde la partie ne répond plus. Gardez son écran allumé, le jeu ouvert.</div><div id="de" role="status"></div><div id="fen" role="dialog" aria-modal="true"></div>
-<script src="three.min.js?v=2" defer></script>
-<script src="geo.js?v=2" defer></script><script src="data.js?v=2" defer></script><script src="art.js?v=2" defer></script><script src="carte.js?v=2" defer></script><script src="photo.js?v=2" defer></script><script src="jeu.js?v=2" defer></script><script src="qr.js?v=2" defer></script><script src="reseau.js?v=2" defer></script><script src="salle.js?v=2" defer></script><script src="editeur.js?v=2" defer></script>
+<div id="annonce" role="status"></div><div id="perdu" hidden>L’appareil qui garde la partie ne répond plus. Gardez son écran allumé, le jeu ouvert.</div><div id="saisie"></div><div id="de" role="status"></div><div id="fen" role="dialog" aria-modal="true"></div>
+<script src="three.min.js?v=3" defer></script>
+<script src="geo.js?v=3" defer></script><script src="data.js?v=3" defer></script><script src="art.js?v=3" defer></script><script src="carte.js?v=3" defer></script><script src="photo.js?v=3" defer></script><script src="jeu.js?v=3" defer></script><script src="qr.js?v=3" defer></script><script src="reseau.js?v=3" defer></script><script src="salle.js?v=3" defer></script><script src="voix.js?v=3" defer></script><script src="son.js?v=3" defer></script><script src="editeur.js?v=3" defer></script>
 </body></html>
