@@ -80,7 +80,7 @@ const F={sortir(){c=k=null;if(recharger&&Carte.ready){sauver();return location.r
 const dist=(a,b)=>Math.hypot((a.lon-b.lon)*.69,a.lat-b.lat);
 function relie(a,b){const l=copie(EDIT.ROUTE||ORIGINE.ROUTE),i=l.findIndex(r=>r.includes(a)&&r.includes(b));if(i<0)l.push([a,b]);else l.splice(i,1);EDIT.ROUTE=l;recharger=true}
 // apres un retour a l'original, la partie en cours ne doit pas pointer vers un lieu disparu
-function verifie(){if(!S)return;if(!LIEU[S.node]){S.node='camp';S.dj=null}if(!LIEU[S.drag])S.drag='puy';if(S.ev?.k&&!EV[S.ev.k])S.ev=null;if(S.f?.en.some(e=>!MO[e.k]))S.f=null;sauver()}
+function verifie(){if(!S)return;if(!LIEU[S.node]){S.node='camp';S.dj=null;S.vil=null}if(S.vil&&(!aVille(S.vil.k)||S.vil.k!=S.node||!S.vils?.[S.vil.k]))S.vil=null;if(!LIEU[S.drag])S.drag='puy';if(S.ev?.k&&!EV[S.ev.k])S.ev=null;if(S.f?.en.some(e=>!MO[e.k]))S.f=null;sauver()}
 ACT.ed=a=>{const[f,...x]=a.split(',');F[f]?.(...x)};verifie();
 const a0=ACT.aller;ACT.aller=e=>{if(e=='edition')c=k=null;a0(e)};
 return{SCH,F}})();

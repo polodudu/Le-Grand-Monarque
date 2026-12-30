@@ -24,6 +24,7 @@ async function lire(t,secours=true){stop();if(!pret||!o.voix||!ici()||!t||docume
 // appele a chaque changement d'ecran : bonne musique, et lecture du texte nouveau
 function suis(){const e=ecran,f=e=='combat'&&S?.f,boss=f&&f.en.some(x=>['monarque','corvolan'].includes(x.k));const m=f&&!f.fin?boss?'monarque':'combat':['menu','recit'].includes(e)?'monarque':'route';attend=m;joue(m);
  if(e=='recit')return;let t='',sec=true;if(e=='ev'&&S?.ev)t=S.ev.res||(S.ev.k?EV[S.ev.k].x:S.ev.x);else if(f){sec=false;t=f.dit||'';if(!LISTE.has(cle(t))){const i=t.indexOf(' !');t=i>0?t.slice(0,i+2):t}if(!LISTE.has(cle(t)))return}
+ else if(e=='carte'&&S?.vil&&!occupe){const c=S.vil.k+'>'+S.vil.p,q=VILLES[S.vil.k].pts[S.vil.p];if(derLieu===c)return;derLieu=c;if(suis['v'+c])return;suis['v'+c]=1;t=q?q.d:'';if(!t)return}
  else if(e=='carte'&&S&&!occupe){if(derLieu===S.node)return;derLieu=S.node;t=S.faits[S.node]?'':LIEU[S.node].d;if(!t)return}
  else if(e=='fin')t='La France est libre. Le portail se referme avec un bruit de modem. Le Grand Monarque, privé de couronne, demande si quelqu’un a le Wi-Fi. Personne ne répond. Quelque part, une ampoule clignote.';
  else if(PRIVE.includes(e)){if(der){der='';stop()}return}

@@ -1,7 +1,7 @@
 // Partie a plusieurs : un appareil heberge (il garde la partie et lance les des), les autres affichent et envoient leurs choix.
 // Roles : hote, joueur (son telephone), ecran (tablette qui montre la carte).
 const Salle=(()=>{
-const DIST=['route','donjon','sortir','porte','choix','suite','visiter','repos','cible','jouer','finir','manger','achat','arme','equiper','apprendre','oublier','lu','tenter','vrai'];
+const DIST=['route','donjon','sortir','porte','choix','suite','visiter','repos','cible','jouer','finir','manger','achat','arme','equiper','apprendre','oublier','lu','tenter','vrai','entrerv','quitterv','visiterv','marche','prier','rumeur','fouiller'];
 const LETTRES='BCDFGHJKLMNPQRSTVWXZ',possible=!window.claude&&!!window.crypto?.subtle&&typeof Reseau!='undefined';
 const moi=lire('moi',null)||'j'+Math.random().toString(36).slice(2,10);ecrire('moi',moi);
 let role=null,code='',R=null,v=0,ss='',jo={},heros=[],force=null,etat='',vue=0,dernierHote=0,gardeS=null,photos={},demande={},morceaux={},attente=[],timer=0,pings=0,edH='',edDem=0,publicX=null,etaitTv=false,verrou=null;
@@ -44,10 +44,10 @@ function recuInvite(m){
  if(m.t=='ph'){if(IMG_OK.test(m.d)&&m.d.length<140000){photos[String(m.k)]=m.d;poseI();if(JEU.includes(ecran)||ecran=='fin'||ecran=='salon')aller(ecran,publicX)}return}
  if(m.t=='ph?'){const h=mesHeros().find(h=>h.photo&&empreinte(h.photo)==m.k);if(h)envoiePhoto(h);return}
  if(m.t=='ed'){edDem=0;if(m.k!=edH){edH=String(m.k);appliquerEdit(m.d);if(Carte.ready||Carte.pret){ecrire('editinvite',{k:edH,d:EDIT});location.reload()}else if(S)aller(ecran)}return}
- if(m.t=='ev'){if(vue!=1)return;if(m.k=='de')deVu(String(m.h),STAT[m.s]?m.s:'for',+m.dd||10,+m.n||1,+m.m||0);else if(m.k=='sec')setTimeout(()=>secoueVu(m.s=='i'?'i':'h',+m.n||0),170);else if(m.k=='va'&&LIEU[m.a]&&LIEU[m.b]&&Carte.ready&&!$('#monde').hidden){const f=$('#feuille');if(f)f.innerHTML=`<h3>En route</h3><p>Vers ${LIEU[m.b].nom}.</p>`;Carte.aller(m.a,m.b)}return}
+ if(m.t=='ev'){if(vue!=1)return;if(m.k=='de')deVu(String(m.h),STAT[m.s]?m.s:'for',+m.dd||10,+m.n||1,+m.m||0);else if(m.k=='sec')setTimeout(()=>secoueVu(m.s=='i'?'i':'h',+m.n||0),170);else if(m.k=='va'&&LIEU[m.a]&&LIEU[m.b]&&Carte.ready&&!$('#monde').hidden){const f=$('#feuille');if(f)f.innerHTML=`<h3>En route</h3><p>Vers ${LIEU[m.b].nom}.</p>`;Carte.aller(m.a,m.b)}else if(m.k=='vva'&&Array.isArray(m.c)&&S?.vil&&Ville.k==S.vil.k&&!$('#monde').hidden)Ville.aller(m.c.map(String),role=='ecran');return}
  if(m.t!='e')return;dernierHote=Date.now();if(m.ss==ss&&m.v<=v)return;ss=m.ss;v=m.v;jo=propre(m.j||{});if(m.vit)REG.vit=m.vit;
  if(m.ed!=edH&&!edDem){edDem=1;setTimeout(()=>edDem=0,8000);envoie({t:'ed?'});if(!m.ed){edH='';appliquerEdit({})}}
- const N=m.S?propre(m.S):null;if(N){N.party=(N.party||[]).filter(heroOK);if(!N.party.length||!LIEU[N.node])return}S=N;occupe=!!m.o;heros=(propre(m.h)||[]).filter(heroOK);publicX=m.x?propre(m.x):null;poseI();vd=m.vd?propre(m.vd):null;setTimeout(montreDe);
+ const N=m.S?propre(m.S):null;if(N){N.party=(N.party||[]).filter(heroOK);if(!N.party.length||!LIEU[N.node])return;if(N.vil&&(!aVille(N.vil.k)||!N.vils?.[N.vil.k]))N.vil=null}S=N;occupe=!!m.o;heros=(propre(m.h)||[]).filter(heroOK);publicX=m.x?propre(m.x):null;poseI();vd=m.vd?propre(m.vd):null;setTimeout(montreDe);
  if(publicX&&m.e=='fin'){for(const h of publicX.p||[]){const x=H.find(y=>y.id==h.id);if(x){const n=nettoie(h);Object.assign(x,{lvl:n.lvl,xp:n.xp,arm:n.arm,armr:n.armr,eq:n.eq,arms:n.arms,comp:n.comp})}}}
  const f=fenR;if($('#fen').classList.contains('on')&&f){try{f()}catch(e){fermer()}}
  if(['persos','creer','equipe','galerie','reglages','menu'].includes(ecran)&&vue==1&&!(ecran=='menu'&&!S))return;vue=1;const e=['recit','fin','salon',...JEU].includes(m.e)?m.e:'salon';if(e=='recit'&&etat=='recitvu')return aller(ecranJeu());if(e!='recit')etat='';if(e==ecran&&e=='recit')return;aller(e,publicX)}
