@@ -65,7 +65,7 @@ async function veiller(){try{verrou=await navigator.wakeLock?.request('screen')}
 const tv=()=>role=='ecran'?false:role=='hote'?Object.values(jo).some(j=>j.role=='ecran'&&Date.now()-j.vu<26000):Object.values(jo).some(j=>j.role=='ecran'&&j.la);
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!R)return;R.reveille();if(role=='ecran')veiller();if(role!='hote')setTimeout(()=>envoie({t:'e?'}),900)});
 // reprise apres rechargement de la page
-function reveil(){const h=location.hash.slice(1).toUpperCase(),s=lire('salle',null);if(!possible)return false;if(s&&Date.now()-s.t<12*36e5&&(!/^[A-Z]{4}$/.test(h)||h==s.code)){const e=lire('editinvite',null);connecte(s.role,s.code);if(e&&s.role!='hote'){appliquerEdit(e.d);edH=e.k}s.role=='hote'?aller(S?ecranJeu():'salon'):aller('salon');return true}
+function reveil(){const h=location.hash.slice(1).toUpperCase(),s=lire('salle',null);if(!possible||['COMBAT','VILLES'].includes(h))return false;if(s&&Date.now()-s.t<12*36e5&&(!/^[A-Z]{4}$/.test(h)||h==s.code)){const e=lire('editinvite',null);connecte(s.role,s.code);if(e&&s.role!='hote'){appliquerEdit(e.d);edH=e.k}s.role=='hote'?aller(S?ecranJeu():'salon'):aller('salon');return true}
  if(/^[BCDFGHJKLMNPQRSTVWXZ]{4}$/.test(h)){invitation=h;aller('salon');return true}return false}
 let invitation='';
 // sur la tablette, le bouton de menu n'apparait que quelques secondes apres un toucher
