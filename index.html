@@ -125,11 +125,13 @@ label.l{display:block;font-weight:700;margin-bottom:5px}
 #recit{display:grid;grid-template:"i t" minmax(0,1fr) "i p" auto/1.45fr 1fr}#recit .img{height:100%;grid-area:i}#recit .txt{grid-area:t}#recit .pied{grid-area:p}#recit .img::after{background:linear-gradient(90deg,transparent 80%,#0b0607 100%)}
 .tv #combat{grid-template:"v" minmax(0,1fr) "d" auto "e" auto/minmax(0,1fr)}.tv #combat .vue{border-right:0}.tv #combat .dit{min-height:84px;font-size:27px}.tv #combat .equipe{flex-wrap:nowrap;justify-content:center}.tv #combat .equipe .hero{flex:0 1 200px;max-width:200px}}
 .tv #combat .act:has(.tourde){display:none}
-.tv #carte .troupe{width:320px}
+.coin{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);opacity:0;pointer-events:none!important;transition:opacity .4s}.touche .coin{opacity:1;pointer-events:auto!important}.surtel{margin-top:22px;font-style:italic;font-weight:700;color:#7a3b1c}
+.tv #donjon .corps .b,.tv #donjon .b{display:none}.tv #donjon .porte{pointer-events:none}.tv #combat .hero{font-size:0}.tv #combat .hero b{font-size:21px;margin-top:4px}.tv #combat .hero .pv{display:none}.tv .pin{pointer-events:none}
+.tv .pin span{font-size:15px;padding:3px 9px 4px;max-width:none;white-space:nowrap;opacity:.92}.tv .pin.ici span{font-size:17px}.tv .pin i{width:9px;height:9px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app"><div id="monde" hidden></div><main id="vue"><section class="ecran" id="menu"><div class="haut"><h1>Le Grand Monarque</h1><p>France, an 2028. Plus de réseau, que des ennuis.</p></div></section></main></div>
 <div id="annonce" role="status"></div><div id="perdu" hidden>L’appareil qui garde la partie ne répond plus. Gardez son écran allumé, le jeu ouvert.</div><div id="de" role="status"></div><div id="fen" role="dialog" aria-modal="true"></div>
-<script src="three.min.js" defer></script>
-<script src="geo.js" defer></script><script src="data.js" defer></script><script src="art.js" defer></script><script src="carte.js" defer></script><script src="photo.js" defer></script><script src="jeu.js" defer></script><script src="qr.js" defer></script><script src="reseau.js" defer></script><script src="salle.js" defer></script><script src="editeur.js" defer></script>
+<script src="three.min.js?v=2" defer></script>
+<script src="geo.js?v=2" defer></script><script src="data.js?v=2" defer></script><script src="art.js?v=2" defer></script><script src="carte.js?v=2" defer></script><script src="photo.js?v=2" defer></script><script src="jeu.js?v=2" defer></script><script src="qr.js?v=2" defer></script><script src="reseau.js?v=2" defer></script><script src="salle.js?v=2" defer></script><script src="editeur.js?v=2" defer></script>
 </body></html>

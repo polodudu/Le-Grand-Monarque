@@ -40,7 +40,7 @@ const la=id=>id==moi||(role=='hote'?presents().includes(id):!!jo[id]?.la);
 /* ---- invite ---- */
 function recuInvite(m){
  if(m.t=='p'){dernierHote=Date.now();if(m.ss!=ss||m.v>v){envoie({t:'e?'})}return}
- if(m.t=='qui'&&m.a==moi)return salut();if(m.t=='mot'&&m.a==moi)return annonce(propre(String(m.d)));
+ if(m.t=='qui'&&m.a==moi){edDem=0;return salut()}if(m.t=='mot'&&m.a==moi)return annonce(propre(String(m.d)));
  if(m.t=='ph'){if(IMG_OK.test(m.d)&&m.d.length<140000){photos[String(m.k)]=m.d;poseI();if(JEU.includes(ecran)||ecran=='fin'||ecran=='salon')aller(ecran,publicX)}return}
  if(m.t=='ph?'){const h=mesHeros().find(h=>h.photo&&empreinte(h.photo)==m.k);if(h)envoiePhoto(h);return}
  if(m.t=='ed'){edDem=0;if(m.k!=edH){edH=String(m.k);appliquerEdit(m.d);if(Carte.ready||Carte.pret){ecrire('editinvite',{k:edH,d:EDIT});location.reload()}else if(S)aller(ecran)}return}
@@ -68,6 +68,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||!R)return;
 function reveil(){const h=location.hash.slice(1).toUpperCase(),s=lire('salle',null);if(!possible)return false;if(s&&Date.now()-s.t<12*36e5&&(!/^[A-Z]{4}$/.test(h)||h==s.code)){const e=lire('editinvite',null);connecte(s.role,s.code);if(e&&s.role!='hote'){appliquerEdit(e.d);edH=e.k}s.role=='hote'?aller(S?ecranJeu():'salon'):aller('salon');return true}
  if(/^[BCDFGHJKLMNPQRSTVWXZ]{4}$/.test(h)){invitation=h;aller('salon');return true}return false}
 let invitation='';
+// sur la tablette, le bouton de menu n'apparait que quelques secondes apres un toucher
+let cache=0;document.addEventListener('pointerdown',()=>{if(role!='ecran')return;document.body.classList.add('touche');clearTimeout(cache);cache=setTimeout(()=>document.body.classList.remove('touche'),4000)});addEventListener('resize',()=>{if(role=='ecran'&&Carte.pret&&!$('#monde').hidden)setTimeout(()=>Carte.tout(true),300)});
 const api={DIST,moi,possible,reveil,connecte,quitte,diffuse,tv,la,
  get role(){return role},get code(){return code},get invite(){return role=='joueur'||role=='ecran'},get heros(){return heros},set heros(l){heros=l},get jo(){return jo},get ok(){return!!R?.connecte()},get invitation(){return invitation},set invitation(x){invitation=x},
  get force(){return force},set force(x){force=x},
@@ -96,7 +98,7 @@ EC.salon=()=>{const R=Salle,t=tete('À plusieurs');
   <div class="parch"><h3 style="font-size:26px">Appareils</h3>${gens.length?gens.map(([k,j])=>`<p>${R.la(k)?'🟢':'⚪'} <b>${esc(j.nom)}</b>, ${j.role=='ecran'?'affiche la carte':'joue'}</p>`).join(''):'<p>Personne pour l’instant.</p>'}</div>
   <div class="parch"><h3 style="font-size:26px">Héros (${l.length}/${RG.max})</h3>${l.map(h=>`<div class="lh">${portrait(h)}<b>${esc(h.nom)}</b>${qui(h)}</div>`).join('')||'<p>Choisissez les vôtres, ceux de vos amis arriveront tout seuls.</p>'}${S?'':'<button class="b s" style="width:100%;margin-top:10px" data-a="aller:equipe">Choisir mes héros</button>'}</div>
   <button class="b v" data-a="${S?'reprendre':'partir'}" ${l.length?'':'disabled'}>${S?'Reprendre la partie':'Partir à l’aventure'}</button><button class="b s" data-a="quitter">Fermer la partie aux autres</button></div>`}
- return t+`<div class="defile col" style="gap:16px">${co}<div class="parch"><h3 style="font-size:28px">Partie ${R.code}</h3><p style="margin-top:6px">${R.role=='ecran'?'Cet écran affichera la carte et les combats.':S?'La partie est en cours.':'Dès que l’hôte lance l’aventure, elle s’ouvre ici.'}</p>${R.role=='ecran'?'<button class="b s" style="width:100%;margin-top:10px" data-a="plein">Plein écran</button>':`<button class="b s" style="width:100%;margin-top:10px" data-a="aller:equipe">Choisir mes héros</button>`}</div>
+ return t+`<div class="defile col" style="gap:16px">${co}<div class="parch"><h3 style="font-size:28px">Partie ${R.code}</h3><p style="margin-top:6px">${R.role=='ecran'?'Cet écran affichera seulement la carte et les combats, sans rien par-dessus. Les fiches et les actions restent sur les téléphones. Pour revoir le menu, touchez l’écran.':S?'La partie est en cours.':'Dès que l’hôte lance l’aventure, elle s’ouvre ici.'}</p>${R.role=='ecran'?'<button class="b s" style="width:100%;margin-top:10px" data-a="plein">Plein écran</button>':`<button class="b s" style="width:100%;margin-top:10px" data-a="aller:equipe">Choisir mes héros</button>`}</div>
  ${R.heros.length?`<div class="parch"><h3 style="font-size:26px">Héros</h3>${R.heros.map(h=>`<div class="lh">${portrait(h)}<b>${esc(h.nom)}</b><span>${esc(R.joueur(h))}</span></div>`).join('')}</div>`:''}${S?'<button class="b v" data-a="reprendre">Entrer dans la partie</button>':''}
  ${R.role=='joueur'?`<label class="parch coche"><input type="checkbox" id="optman" ${REG.manette?'checked':''}> Toujours afficher ma fiche de combat plutôt que la carte</label>`:''}<button class="b s" data-a="quitter">Quitter cette partie</button></div>`};
 APRES.salon=()=>{const n=$('#monnom');if(n)n.oninput=e=>ecrire('nom',propre(e.target.value).trim());document.querySelectorAll('[data-own]').forEach(s=>s.onchange=()=>{const h=(S?S.party:Salle.heros).find(h=>h.id==s.dataset.own);if(h){h.jo=s.value;sauver();Salle.diffuse()}});const m=$('#optman');if(m)m.onchange=()=>{REG.manette=m.checked;ecrire('reg',REG)}};

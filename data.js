@@ -28,13 +28,15 @@ paperasse:{nom:'Dame Paperasse',pv:58,att:5,def:13,de:8,xp:90,or:70,boss:1,sp:'f
 corvolan:{nom:'Corvolan le Barde Noir',pv:74,att:6,def:14,de:8,xp:110,or:60,boss:1,sp:'entame une ballade de quarante-sept couplets',txt:'Commande l’armée de l’ombre. Son luth est taillé dans un crâne, et il ne connaît pas le mot « rappel ».'},
 cathedrale:{nom:'L’Archi-Gargouille',pv:54,att:5,def:14,de:8,xp:70,or:40,boss:1,sp:'crache toute l’eau de pluie depuis 1439',txt:'Doyenne des gargouilles de Strasbourg. A demandé sa mutation, a obtenu une armée.'},
 sire:{nom:'Le Sire de Carcassonne',pv:56,att:5,def:13,de:8,xp:75,or:45,boss:1,sp:'lève toute la garnison d’un claquement de mâchoire',txt:'Mort il y a huit siècles, toujours propriétaire. Et il a les papiers.'},
+esprit:{nom:'L’Esprit du Professeur',pv:50,att:5,def:13,de:8,xp:75,or:20,boss:1,sp:'souffle un nuage d’herbes qui pique les yeux et l’amour-propre',txt:'Grand mage herboriste, mort sans l’avoir vraiment remarqué. Il met à l’épreuve quiconque veut son masque, puis note la copie.'},
 vouivre:{nom:'Cendremort',pv:92,att:7,def:15,de:10,xp:220,or:160,boss:1,sp:'embrase tout le paysage',txt:'Un vrai dragon, réveillé par le portail. Il rôde au-dessus de la France et change de territoire tous les deux jours. Sa position se voit sur la carte.'},
 monarque:{nom:'Le Grand Monarque',pv:108,att:7,def:15,de:10,xp:300,or:0,boss:1,sp:'fait rayonner sa couronne cosmique',txt:'Élu en 2027 avec 103 % des voix. Depuis qu’il a ouvert le portail, on ne voit plus de lui qu’une ombre couronnée et deux yeux rouges. Il cherchait le Wi-Fi de l’au-delà.'}
 };
 const ART={
 epee:{nom:'L’Épée-Disjoncteur',d:'+2 aux dégâts de toute l’équipe'},
 cloche:{nom:'La Cloche des Cimes',d:'+2 en défense pour toute l’équipe'},
-bouclier:{nom:'Le Bouclier-Compteur',d:'+8 points de vie maximum pour chacun'}
+bouclier:{nom:'Le Bouclier-Compteur',d:'+8 points de vie maximum pour chacun'},
+masque:{nom:'Le Masque à gaz du Professeur',d:'Protège des vapeurs maudites, et les grandes attaques des boss font un tiers de dégâts en moins',sup:1}
 };
 const SEC={
 ecaille:{nom:'L’Écaille de {dragon}',d:'Les grandes attaques des boss font moitié moins mal'},
@@ -48,10 +50,10 @@ const LIEU={
 camp:{forge:1,nom:'Camp du Dernier Rond-Point',lon:2.4,lat:47.08,t:'camp',de:'camp',d:'Le quartier général des rebelles, bâti autour d’un rond-point que personne n’a jamais réussi à quitter.',ville:1},
 msm:{maitre:1,nom:'Mont-Saint-Michel',lon:-1.35,lat:48.55,t:'chateau',de:'mer',d:'L’abbaye tient bon. Les moines troquent potions et armures contre des écus. L’omelette reste hors de prix.',ville:1},
 broceliande:{nom:'Brocéliande',lon:-2.35,lat:48.0,t:'menhir',de:'foret',d:'Une forêt où même les panneaux se perdent. L’Épée-Disjoncteur y dort sous la garde d’un sanglier très ancien.',dj:{n:4,boss:['sanglier'],mon:['loup','korrigan','revenant'],art:'epee'}},
-quimper:{nom:'Port des Korrigans',lon:-4.1,lat:48.0,t:'village',de:'mer',d:'Un marché tenu par des korrigans. Tout est à vendre, y compris ce qui était dans vos poches.',ville:1,ev:'korrigans'},
-rouen:{nom:'Préfecture Maudite',lon:1.05,lat:49.4,t:'tour',de:'ville',d:'Le guichet de Dame Paperasse. Attente estimée : l’éternité. Son trésor de guerre est au sous-sol.',dj:{n:3,boss:['paperasse'],mon:['ombre','archer','revenant'],or:120,tt:'Le trésor de la Préfecture',tx:'Derrière le guichet 7, un coffre. À l’intérieur, tous les timbres fiscaux du royaume, et surtout de l’or.'}},
-cata:{nom:'Catacombes',lon:1.75,lat:48.3,t:'grotte',de:'crypte',d:'Le Président Déchu s’y cache avec une lampe à huile et beaucoup de regrets.',ev:'president'},
-paris:{nom:'Paris, le Portail',lon:2.35,lat:48.86,t:'paris',de:'paris',d:'Le palais du Grand Monarque, juste sous le portail démoniaque. Les trois artefacts sont nécessaires pour entrer.',dj:{n:2,boss:['corvolan'],mon:['ombre','archer','gargouille'],fin:1}},
+quimper:{nom:'Ruines du Professeur',lon:-4.1,lat:48.0,t:'ruines',de:'ruines',d:'Ici vivait le Professeur, grand mage herboriste et vieille légende. Sa serre s’est écroulée, ses plantes non. Son esprit vert rôde encore dans les environs, et son masque à gaz dort quelque part sous les ronces.',dj:{n:3,boss:['esprit'],mon:['korrigan','revenant','loup'],art:'masque'}},
+rouen:{vap:1,nom:'Préfecture Maudite',lon:1.05,lat:49.4,t:'tour',de:'ville',d:'Le guichet de Dame Paperasse. Attente estimée : l’éternité. Son trésor de guerre est au sous-sol.',dj:{n:3,boss:['paperasse'],mon:['ombre','archer','revenant'],or:120,tt:'Le trésor de la Préfecture',tx:'Derrière le guichet 7, un coffre. À l’intérieur, tous les timbres fiscaux du royaume, et surtout de l’or.'}},
+cata:{vap:1,nom:'Catacombes',lon:1.75,lat:48.3,t:'grotte',de:'crypte',d:'Le Président Déchu s’y cache avec une lampe à huile et beaucoup de regrets.',ev:'president'},
+paris:{vap:1,nom:'Paris, le Portail',lon:2.35,lat:48.86,t:'paris',de:'paris',d:'Le palais du Grand Monarque, juste sous le portail démoniaque. Les trois artefacts sont nécessaires pour entrer.',dj:{n:2,boss:['corvolan'],mon:['ombre','archer','gargouille'],fin:1}},
 lyon:{maitre:1,nom:'Lyon-les-Giratoires',lon:4.85,lat:45.75,t:'village',de:'ville',d:'La Ministre des Ronds-Points y règne sur 412 carrefours et sait des choses.',ville:1,ev:'ministre'},
 alpes:{nom:'Pic du Dahu',lon:6.55,lat:45.6,t:'grotte',de:'montagne',d:'Il ne faut surtout pas le contourner dans le mauvais sens. La Cloche des Cimes pend à son cou.',dj:{n:4,boss:['dahu'],mon:['gargouille','loup','ombre'],art:'cloche'}},
 gevaudan:{nom:'Tanière du Gévaudan',lon:3.4,lat:44.7,t:'grotte',de:'foret',d:'Les moutons de la région ont posé leur préavis. La Bête garde le Bouclier-Compteur.',dj:{n:4,boss:['bete'],mon:['loup','revenant','loup'],art:'bouclier'}},
@@ -59,7 +61,7 @@ lascaux:{nom:'Grotte des Anciens',lon:0.9,lat:45.0,t:'menhir',de:'crypte',d:'Des
 marseille:{forge:2,nom:'Barricades de Marseille',lon:5.3,lat:43.5,t:'chateau',de:'mer',d:'Le Tribun des Barricades y harangue les mouettes depuis huit mois. Elles commencent à être convaincues.',ville:1,ev:'tribun'}
 ,lille:{forge:2,nom:'Beffroi de Lille',lon:3.06,lat:50.62,t:'beffroi',de:'ville',d:'La braderie dure depuis onze mois. Plus personne ne sait qui vend et qui achète.',ville:1,ev:'braderie'},
 strasbourg:{nom:'Cathédrale de Strasbourg',lon:7.6,lat:48.55,t:'cathedrale',de:'crypte',d:'Les gargouilles ont pris leur indépendance. Leur doyenne a gardé la caisse.',dj:{n:3,boss:['cathedrale'],mon:['gargouille','ombre','archer'],or:90,tt:'Le tronc de la cathédrale',tx:'Six siècles de quête dominicale. Les pièces sont froides et légèrement culpabilisantes.'}},
-reims:{nom:'Caves de Reims',lon:4.03,lat:49.25,t:'village',de:'crypte',d:'Deux cents kilomètres de galeries, et des bouteilles qui montent la garde.',ev:'caves'},
+reims:{vap:1,nom:'Caves de Reims',lon:4.03,lat:49.25,t:'village',de:'crypte',d:'Deux cents kilomètres de galeries, et des bouteilles qui montent la garde.',ev:'caves'},
 dijon:{forge:3,nom:'Dijon la Moutardière',lon:5.04,lat:47.32,t:'village',de:'ville',d:'La dernière ville qui repousse les assauts à la moutarde forte.',ville:1},
 nantes:{nom:'Chantiers de Nantes',lon:-1.45,lat:47.25,t:'port',de:'mer',d:'Des ingénieurs sans électricité y construisent des bêtes de bois à manivelle.',ev:'machine'},
 rochelle:{maitre:1,nom:'Port de La Rochelle',lon:-.95,lat:46.2,t:'port',de:'mer',d:'Les deux tours ferment le port chaque soir avec une chaîne et beaucoup de grognements.',ville:1},
@@ -77,10 +79,14 @@ const ROUTE=[['lille','rouen'],['lille','reims'],['reims','cata'],['reims','stra
    effets : or, pv (soigne ou blesse chacun), xp, pot, pain, fus, sec, jour, cb (combat) */
 const EV={
 // ---- lieux
-korrigans:{t:'La partie de palets',a:'korrigan',x:'Un korrigan pose trois écus sur un tonneau. « Vous gagnez, je vous donne mon fusil d’avant. Vous perdez, je garde vos chaussettes. »',u:1,c:[
- {l:'Lancer le palet',s:'agi',dd:13,ok:{t:'Le palet se pose en silence. Le korrigan aussi. Il vous tend un vieux fusil chargé d’une seule cartouche.',fus:1,xp:20},ko:{t:'Le palet part dans le port. Vos chaussettes aussi.',or:-10,xp:8}},
+korrigans:{t:'La partie de palets',a:'korrigan',x:'Un korrigan pose trois écus sur un tonneau. « Vous gagnez, je vous donne mon fusil d’avant. Vous perdez, je garde vos chaussettes. »',r:1,c:[
+ {l:'Lancer le palet',s:'agi',dd:13,ok:{t:'Le palet se pose en silence. Le korrigan aussi. Il vous tend un vieux fusil chargé d’une seule cartouche.',fus:1,xp:20},ko:{t:'Le palet part dans le fossé. Vos chaussettes aussi.',or:-10,xp:8}},
  {l:'Le prendre à son propre jeu',s:'cha',dd:12,ok:{t:'Vous pariez qu’il n’osera pas doubler. Il double. Vous repartez avec sa bourse.',or:45,xp:20},ko:{t:'Il double, triple, et vous explique les intérêts composés.',or:-15,xp:8}},
  {l:'Refuser poliment',ok:{t:'« Lâches, mais chaussés », conclut le korrigan.'}}]},
+apparition:{r:1,zone:'quimper',t:'Une lueur verte',a:'esprit',de:'ruines',x:'Entre deux arbres flotte un vieil homme transparent, masque à gaz sur le nez, panier d’herbes au bras. « Vous marchez sur mon thym. »',c:[
+ {l:'Lui demander un remède',s:'esp',dd:12,ok:{t:'Il vous dicte une recette. Trois plantes, un juron, et laisser infuser. Ça marche.',pot:2,xp:18},ko:{t:'Vous avez confondu l’ortie et la menthe. Lui a trouvé ça très pédagogique.',pv:-4,xp:8}},
+ {l:'S’excuser auprès du thym',s:'cha',dd:12,ok:{t:'Le thym ne répond pas, mais le Professeur est ému. Ses mains vertes referment vos plaies.',pv:14,xp:15},ko:{t:'« C’était du romarin. » Il disparaît, déçu.',xp:6}},
+ {l:'Reculer sans un mot',ok:{t:'La lueur s’éteint. Vos bottes sentent la garrigue pour une semaine.',xp:4}}]},
 ermites:{t:'La fresque inachevée',a:null,x:'Les ermites hésitent : sur la paroi, faut-il dessiner le Grand Monarque plus petit que l’auroch, ou beaucoup plus petit ?',u:1,c:[
  {l:'Peindre avec eux',s:'esp',dd:12,ok:{t:'La fresque s’illumine. Une chaleur ancienne referme vos plaies et vous apprend deux ou trois choses sur les aurochs.',pv:20,xp:35},ko:{t:'Votre auroch ressemble à un canapé. Les ermites sont trop polis pour le dire.',xp:12}},
  {l:'Déplacer le rocher du fond',s:'for',dd:13,ok:{t:'Derrière, une réserve de cidre enchanté parfaitement conservée.',pot:3,xp:20},ko:{t:'Le rocher bouge. Sur votre pied.',pv:-5,xp:8}}]},
