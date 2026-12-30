@@ -12,6 +12,8 @@ Les 25 lieux jouables ont chacun leur carte en 3D : le Camp du Dernier Rond-Poin
 
 Les plans, dessinés pour le jeu, sont dans `villes_data.js`, `villes_data2.js`, `villes_data3.js` et `villes_paris.js` ; `ville.js` les construit. Les autres noms de la carte de France sont là pour le décor.
 
+Pour les regarder sans jouer : menu, Édition, « Visiter les villes », ou directement l’adresse du jeu suivie de `#villes`. On peut aussi y changer le nom et le texte de chaque endroit (`visite.js`).
+
 ## Modifier le jeu
 Menu « Édition » dans le jeu, ou directement `data.js` pour changer le jeu de tout le monde.
 
