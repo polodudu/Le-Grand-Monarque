@@ -79,7 +79,7 @@ const aVille=k=>typeof VILLES!='undefined'&&!!VILLES[k];
 const planV=()=>VILLES[S.vil.k],etatV=()=>S.vils[S.vil.k],ptV=n=>planV().pts[n];
 function ouvreVille(){const k=S.node,P=VILLES[k];S.vils=S.vils||{};const e=S.vils[k];if(!e||S.day-e.j>=5||e.mo.length!=P.mons.length)S.vils[k]={...e,j:S.day,mo:P.mons.map((m,i)=>({i:0,ko:0}))};S.vil={k,p:P.entree};if(Salle.manette())annonce('Vous arrivez : '+LIEU[k].nom)}
 const idsV=i=>planV().mons[i].ids.map(k=>MO[k]?k:'ombre');
-const bandes=()=>planV().mons.map((m,i)=>{const o=etatV().mo[i]||{i:0,ko:1},n=m.v.length;return{ids:idsV(i),ko:o.ko,n:m.v[o.i%n],s:m.v[(o.i+1)%n],nom:nomBande(m.ids)}});
+const bandes=()=>planV().mons.map((m,i)=>{const o=etatV().mo[i]||{i:0,ko:1},n=m.v.length;return{ids:idsV(i),ko:o.ko,n:m.v[o.i%n],s:m.v[(o.i+1)%n],nom:m.nom||nomBande(m.ids),corps:m.corps}});
 const pluriel=t=>t.split(' ').map((w,i,l)=>i&&['de','des','du','autoroutes','l’ombre'].some(x=>w==x)||i&&l.slice(0,i).includes('de')||i&&l.slice(0,i).includes('des')?w:/[sx]$/.test(w)?w:w+'s').join(' ');
 const nomBande=ids=>{const c={};ids.forEach(k=>c[k]=(c[k]||0)+1);const l=Object.entries(c).map(([k,n])=>n>1?pluriel(MO[k]?.nom||k):MO[k]?.nom||k);return l.map((x,i)=>i?x.charAt(0).toLowerCase()+x.slice(1):x).join(' et ')};
 function trajet(a,b){if(a==b)return[a];const L=planV().liens,vu={[a]:0},f=[a];while(f.length){const n=f.shift();for(const[x,y]of L)for(const[u,v]of[[x,y],[y,x]])if(u==n&&!(v in vu)){vu[v]=n;if(v==b){const c=[b];let q=n;while(q){c.unshift(q);q=vu[q]}return c}f.push(v)}}return null}

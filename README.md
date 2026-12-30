@@ -8,7 +8,9 @@ Jeu de rôle dans la France de 2028 : héros créés avec sa photo, carte de Fra
 Menu « À plusieurs, ou sur tablette » : un appareil crée la partie, les autres entrent le code à 4 lettres. Une tablette peut rejoindre en « J’affiche la carte ». Tous les appareils ont besoin d’Internet, et celui qui a créé la partie doit rester allumé. Les messages sont chiffrés et passent par des relais MQTT publics ; quiconque connaît le code peut entrer.
 
 ## Les villes
-Niort, le Mont-Saint-Michel, Carcassonne, Strasbourg et les Ruines du Professeur ont leur propre carte en 3D. Les plans, dessinés pour le jeu, sont dans `villes_data.js` ; `ville.js` les construit.
+Les 25 lieux jouables ont chacun leur carte en 3D : le Camp du Dernier Rond-Point, Niort, le Mont-Saint-Michel, Brocéliande, les Ruines du Professeur, Rouen, les Catacombes, Lille, Reims, Strasbourg, Dijon, Nantes, La Rochelle, Bordeaux, Toulouse, Carcassonne, Marseille, Nice, la Corse, Lyon, les Alpes, le Gévaudan, Lascaux, le Puy des Cendres et Paris, bien plus grande que les autres.
+
+Les plans, dessinés pour le jeu, sont dans `villes_data.js`, `villes_data2.js`, `villes_data3.js` et `villes_paris.js` ; `ville.js` les construit. Les autres noms de la carte de France sont là pour le décor.
 
 ## Modifier le jeu
 Menu « Édition » dans le jeu, ou directement `data.js` pour changer le jeu de tout le monde.
