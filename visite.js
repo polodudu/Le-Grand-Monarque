@@ -47,5 +47,5 @@ const F={va(x){if(!VILLES[x]||charge)return;k=x;sel=null;texte=nu=false;bas=fals
  async voix(){const q=P().pts[sel];if(q&&!await Son.lire(q.d)&&k)annonce('Pas de voix ici : elle est coupée dans les réglages, ou le texte a été modifié.')},
  ev(){const e=P().pts[sel]?.ev;if(!EV[e])return;Editeur.F.col('EV');Editeur.F.ouvre(e)}};
 ACT.vis=a=>{const[f,...x]=String(a).split(',');F[f]?.(...x)};
-if(location.hash.toLowerCase()=='#villes')setTimeout(()=>{if(ecran=='menu')aller('visite')},50);
+{const h=location.hash.toLowerCase(),d={'#villes':'visite','#combat':'duel'}[h];if(d)setTimeout(()=>{if(ecran=='menu')aller(d)},50)}
 return{ferme,get k(){return k}}})();

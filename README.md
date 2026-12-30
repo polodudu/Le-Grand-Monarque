@@ -14,6 +14,9 @@ Les plans, dessinés pour le jeu, sont dans `villes_data.js`, `villes_data2.js`,
 
 Pour les regarder sans jouer : menu, Édition, « Visiter les villes », ou directement l’adresse du jeu suivie de `#villes`. On peut aussi y changer le nom et le texte de chaque endroit (`visite.js`).
 
+## Le combat en 3D (essai)
+Menu, Édition, « Combat test en 3D », ou l’adresse du jeu suivie de `#combat`. `combat3d.js` est le moteur (squelette, mouvements, ombres, effets), `duel.js` les mouvements et la mise en scène, `cb/` les modèles. Les corps viennent de MakeHuman (CC0), le reste est fait pour le jeu.
+
 ## Modifier le jeu
 Menu « Édition » dans le jeu, ou directement `data.js` pour changer le jeu de tout le monde.
 

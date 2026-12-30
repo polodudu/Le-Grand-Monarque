@@ -17,11 +17,12 @@ const scene=k=>`<img class="scene" src="img/f_${k}.webp" alt="" draggable="false
 
 /* ---------- cartes de heros ---------- */
 // visage dans l'illustration 600x800 : centre x, y, demi-largeur, demi-hauteur ; h.vis pour une photo de joueur
-const VIS={chevalier:[252,311,83,114],rodeur:[351,314,83,114],mage:[261,317,86,115],druide:[334,365,78,104]};
+const VIS={chevalier:[339,300,60,85],rodeur:[243,293,60,85],mage:[320,320,62,88],druide:[339,350,66,100]};
 const visage=h=>h.photo&&h.vis||VIS[h.cl];
 // petite vignette des combats : le visage d'une photo reste au centre
 const centreV=h=>h.photo&&h.vis?` style="object-position:50% ${Math.round(Math.max(0,Math.min(100,(h.vis[1]/6-32)/.65)))}%"`:'';
 const heroImg=h=>h.photo||`img/h_${h.cl}_${h.sx=='f'?'f':'m'}.webp`;
+const vignette=h=>h.photo?portrait(h):`<img src="img/t_${h.cl}_${h.sx=='f'?'f':'m'}.webp" alt="${esc(h.nom||CL[h.cl].nom)}" draggable="false">`;
 const portrait=(h,cls='')=>`<img class="${cls}" src="${heroImg(h)}" alt="${esc(h.nom||CL[h.cl].nom)}"${centreV(h)} draggable="false">`;
 const coin=(x,y,sx,sy)=>`<g transform="translate(${x} ${y}) scale(${sx} ${sy})"><path d="M0 0 H34 Q22 3 18 12 Q14 5 9 9 Q5 14 12 18 Q3 22 0 34Z" fill="url(#orc)" stroke="#1a0c10" stroke-width="1.2"/><circle cx="7" cy="7" r="3" fill="#8b1f28" stroke="#1a0c10"/></g>`;
 const cadre=()=>`<svg class="cadre" viewBox="0 0 200 292" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="orc" x2="1" y2="1"><stop stop-color="#fbe6a4"/><stop offset=".45" stop-color="#b57f2c"/><stop offset=".7" stop-color="#f2cf7c"/><stop offset="1" stop-color="#7a4d17"/></linearGradient></defs><path fill-rule="evenodd" d="M0 0H200V292H0Z M8 8V284H192V8Z" fill="#23100f"/><rect x="3.5" y="3.5" width="193" height="285" rx="5" fill="none" stroke="url(#orc)" stroke-width="2.6"/><rect x="8" y="8" width="184" height="276" fill="none" stroke="url(#orc)" stroke-width="1.4"/>${coin(5,5,1,1)}${coin(195,5,-1,1)}${coin(5,287,1,-1)}${coin(195,287,-1,-1)}</svg>`;
