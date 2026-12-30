@@ -3,7 +3,7 @@ const Son=(()=>{
 const o=REG.son=Object.assign({mus:55,voix:1,app:'auto'},REG.son);let ctx=null,gm,gv,piste='',elem={},src=null,jeton=0,fini=null,pret=false,der='',derLieu=null;const tampon=new Map();
 const cle=t=>{let a=5381,b=52711;for(let i=0;i<t.length;i++){const k=t.charCodeAt(i);a=(a*33^k)>>>0;b=(b*31+k)>>>0}return a.toString(36)+b.toString(36)};
 const LISTE=new Map((window.VOIX||'').split(' ').map(x=>x.split(':'))),paquets={};
-const paquet=n=>paquets[n]=paquets[n]||fetch(`voix/v${n}.mp3`).then(r=>{if(!r.ok)throw Error('voix '+r.status);return r.arrayBuffer()}).catch(e=>{delete paquets[n];throw e});
+const paquet=n=>paquets[n]=paquets[n]||fetch(`voix/w${n}.mp3`).then(r=>{if(!r.ok)throw Error('voix '+r.status);return r.arrayBuffer()}).catch(e=>{delete paquets[n];throw e});
 // dans une partie a plusieurs, un seul appareil parle : la tablette si elle est la, sinon l'hote
 const ici=()=>o.app=='oui'||o.app!='non'&&(!Salle.role||(Salle.role=='ecran'||Salle.role=='hote'&&!Salle.tv()));
 function ouvre(){if(ctx){if(ctx.state!='running')ctx.resume().catch(()=>{});return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
