@@ -77,7 +77,7 @@ async function frappe(a,b,res,quoi='taille'){await approche(a,b);const mag=quoi=
  if(res.ok){impact(a,b,res.deg,res.crit);if(mag){son('onde');C.onde(V(b.x,0,b.z),[.06,.22,1.1],2.6,.6);C.magie(b.point('torse' in b.ix?'torse':'poitrail',V(0,3,1)),[.12,.38,1.1],46,.4,3);C.eclat(V(b.x,1.2,b.z),[.3,.6,1],40)}if(b.pv<=0){const m=meurt(b);await Promise.all([j,m.then(()=>0),C.dort(900)])}else{b.joue('touche')}}
  else{Duel.touche?.(b,0);if(res.pare){son('metal');const p=b.point('armeD',b.base);C.etincelles(p,dir(b,a),34);C.secoue(.5)}else C.poussiere(V(b.x,0,b.z),6)}
  await j;a.charge=0;a.col=[.75,.95,1.5];if(a.pv>0){C.large();await retour(a)}}
-return{_:{EPEE,clE,LANCE,clL,LOUP,clO},monte,frappe,meurt,get g(){return G},touche:null}})();
+return{son,_:{EPEE,clE,LANCE,clL,LOUP,clO},monte,frappe,meurt,get g(){return G},touche:null}})();
 
 /* ---------- l'ecran jouable, depuis l'edition ---------- */
 var EssaiDuel=(()=>{let etat=null,jet=0;const R=n=>1+Math.floor(Math.random()*n);

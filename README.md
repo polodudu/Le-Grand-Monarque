@@ -14,8 +14,10 @@ Les plans, dessinés pour le jeu, sont dans `villes_data.js`, `villes_data2.js`,
 
 Pour les regarder sans jouer : menu, Édition, « Visiter les villes », ou directement l’adresse du jeu suivie de `#villes`. On peut aussi y changer le nom et le texte de chaque endroit (`visite.js`).
 
-## Le combat en 3D (essai)
-Menu, Édition, « Combat test en 3D », ou l’adresse du jeu suivie de `#combat`. `combat3d.js` est le moteur (squelette, mouvements, ombres, effets), `duel.js` les mouvements et la mise en scène, `cb/` les modèles. Les corps viennent de MakeHuman (CC0), le reste est fait pour le jeu.
+## Les combats en 3D
+Tous les combats du jeu se jouent en 3D : 4 classes (homme et femme), 7 monstres, 11 boss, un décor selon le lieu. Avec une tablette dans la partie, le combat s’affiche dessus et les téléphones gardent les boutons. Si l’appareil ne suit pas, le jeu repasse seul aux combats dessinés ; on peut aussi couper la 3D dans les Réglages.
+
+`combat3d.js` est le moteur (squelette, mouvements, ombres, effets), `duel.js` et `arene.js` les mouvements et la mise en scène, `cb/` les modèles. Les corps viennent de MakeHuman (CC0), le reste est fait pour le jeu. Combat d’essai : Menu, Édition, « Combat test en 3D », ou l’adresse suivie de `#combat`.
 
 ## Modifier le jeu
 Menu « Édition » dans le jeu, ou directement `data.js` pour changer le jeu de tout le monde.
